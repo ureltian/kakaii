@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --deep-pink: #f06292;
+            --rose-gold: #e57373;
+            --text-color: #5d4037;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--soft-pink);
+            color: var(--text-color);
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-custom {
+            background-color: var(--deep-pink);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(240, 98, 146, 0.3);
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+
+        .btn-custom:hover {
+            transform: scale(1.05);
+            background-color: #ec407a;
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px 0;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: black;
+            margin-bottom: 20px;
+        }
+
+        .photo-caption {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #7d5a50;
+            margin-bottom: 8px;
+        }
+
+        .photo-rate {
+            font-weight: bold;
+            color: var(--deep-pink);
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            padding-top: 5px;
+        }
+
+        .floating-heart {
+            position: fixed;
+            color: var(--deep-pink);
+            pointer-events: none;
+            z-index: -1;
+            animation: float 4s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Wadah Elemen Melayang -->
+    <div id="hearts-container"></div>
+
+    <!-- Pemutar Musik -->
+    <div class="music-player glass p-4 flex flex-col items-center gap-2">
+        <p class="text-xs font-semibold">Pilih Lagu Kamu 🎵</p>
+        <div class="flex gap-2">
+            <button onclick="playSong('song1')" class="text-xs bg-pink-500 text-white px-3 py-1.5 rounded-full hover:bg-pink-600 transition">Intro yang relate buat lu</button>
+            <button onclick="playSong('song2')" class="text-xs bg-pink-500 text-white px-3 py-1.5 rounded-full hover:bg-pink-600 transition">Your Favorite Song</button>
+            <button onclick="stopMusic()" class="text-xs bg-gray-400 text-white px-3 py-1.5 rounded-full hover:bg-gray-500 transition">Stop</button>
+        </div>
+        <audio id="song1" loop>
+            <source src="born to die.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="song2" loop>
+            <source src="sempurna.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- HALAMAN 1: Intro -->
+    <div id="page1" class="page active">
+        <div class="glass p-10 text-center max-w-lg">
+            <h1 class="cursive text-5xl mb-4 text-pink-600">Halo Cantik... ✨</h1>
+            <p class="mb-6">Ada kejutan kecil nih buat orang paling spesial. Mau buka?</p>
+            <button onclick="nextPage(2)" class="btn-custom">Buka Sekarang 💌</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 2: Greeting -->
+    <div id="page2" class="page">
+        <div class="glass p-10 text-center max-w-lg">
+            <h1 class="cursive text-6xl mb-4 text-pink-600">Happy Birthday! 🎂</h1>
+            <p class="mb-6">Selamat ulang tahun! Hari ini milikmu sepenuhnya. Aku udah siapin banyak hal buat kamu...</p>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="nextPage(3)" class="btn-custom">Lihat Harapan</button>
+                <button onclick="nextPage(4)" class="btn-custom">Album Foto</button>
+                <button onclick="nextPage(6)" class="btn-custom bg-pink-400">Video Spesial 🎥</button>
+                <button onclick="nextPage(5)" class="btn-custom">Kejutan Akhir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 3: Wishes -->
+    <div id="page3" class="page">
+        <div class="glass p-8 text-center max-w-2xl">
+            <h2 class="cursive text-4xl mb-6 text-pink-600">My Wishes for You... 🥂</h2>
+            <div class="text-left space-y-4 mb-8">
+                <div class="p-3 bg-white/50 rounded-lg border-l-4 border-pink-400">✨ Semoga kamu selalu bahagia setiap detik.</div>
+                <div class="p-3 bg-white/50 rounded-lg border-l-4 border-pink-400">✨ Semoga semua mimpi kamu tercapai satu per satu.</div>
+                <div class="p-3 bg-white/50 rounded-lg border-l-4 border-pink-400">✨ Tetaplah jadi orang yang paling baik dan ceria.</div>
+                <div class="p-3 bg-white/50 rounded-lg border-l-4 border-pink-400">✨ Dan semoga selalu di kelilingi orang baik, kaya aku</div>
+            </div>
+            <div class="flex flex-wrap justify-center">
+                <button onclick="nextPage(2)" class="btn-custom bg-gray-400">Kembali</button>
+                <button onclick="nextPage(4)" class="btn-custom">Buka Album Foto</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 4: Gallery dengan Rating -->
+    <div id="page4" class="page">
+        <div class="glass p-6 text-center w-full max-w-6xl overflow-y-auto max-h-[90vh]">
+            <h2 class="cursive text-4xl mb-2 text-pink-600">Rating Foto Favorit 📸</h2>
+            <p class="text-sm mb-6 italic text-gray-600">Aku rate foto kamuu...</p>
+            
+            <div class="photo-grid mx-auto">
+                <!-- Foto 1 -->
+                <div class="photo-card">
+                    <img src="kia.jpg" alt="Foto 1">
+                    <p class="photo-caption">ini foto pas tepat banget cocok kalo bunga sama orangnya sama sama cantik</p>
+                    <p class="photo-rate">Rating: ⭐ 100/10</p>
+                </div>
+                <!-- Foto 2 -->
+                <div class="photo-card">
+                    <img src="kai.jpg" alt="Foto 2">
+                    <p class="photo-caption">Sumpa dah gua ga boong ini keren banget kece buat lu yang TOMBOYY abis ituu, gua pengen banget gini kaya lu.</p>
+                    <p class="photo-rate">Rating: ⭐ Infinity/10</p>
+                </div>
+                <!-- Foto 3 -->
+                <div class="photo-card">
+                    <img src="kakai.jpg" alt="Foto 3">
+                    <p class="photo-caption">Nahh kalo ini si jelas cantik apalagi yang fotoin nya ga kalah cantik!</p>
+                    <p class="photo-rate">Rating: ⭐ 1000/10</p>
+                </div>
+                <!-- Foto 4 -->
+                <div class="photo-card">
+                    <img src="iaa.jpg" alt="Foto 4">
+                    <p class="photo-caption">Ini waktu gua iseng pengen banget foto lu ga espek hasilnya bakal secantik ini!</p>
+                    <p class="photo-rate">Rating: ⭐ Sempurna</p>
+                </div>
+            </div>
+
+            <div class="mt-8 pb-10">
+                <button onclick="nextPage(6)" class="btn-custom">Lihat Video Random Kita</button>
+                <button onclick="nextPage(5)" class="btn-custom">Ke Halaman Kejutan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 6: Video Khusus (Baru!) -->
+    <div id="page6" class="page">
+        <div class="glass p-8 text-center max-w-3xl">
+            <h2 class="cursive text-4xl mb-6 text-pink-600">Video Random 🎥</h2>
+            <div class="video-container mx-auto">
+                <!-- Ganti link video di bawah ini dengan link video milikmu -->
+                <video controls class="w-full">
+                    <source src="vidd.mp4" type="video/mp4">
+                </video>
+            </div>
+            <p class="italic text-sm text-gray-600 mb-6">"Our Random Video</Video>."</p>
+            <div class="flex flex-wrap justify-center">
+                <button onclick="nextPage(4)" class="btn-custom bg-gray-400">Kembali ke Foto</button>
+                <button onclick="nextPage(5)" class="btn-custom">Lanjut ke Surprise</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN 5: Final Surprise -->
+    <div id="page5" class="page">
+        <div class="glass p-10 text-center max-w-lg">
+            <h1 class="cursive text-5xl mb-6 text-pink-600">Terima Kasih! 🎉</h1>
+            <p class="mb-4 text-lg">Makasih udah hadir dan mewarnai hidup aku.</p>
+            <p class="text-2xl font-bold text-pink-500 mb-8 italic">"I love you more than words can say!" ❤️</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button onclick="createHearts()" class="btn-custom">Spam Love ❤️</button>
+                <button onclick="nextPage(1)" class="btn-custom bg-gray-400">Ulang Intro</button>
+                <button onclick="nextPage(6)" class="btn-custom">Nonton Video Lagi</button>
+                <button onclick="alert('Happy Sweet Seventeen! 🎉')" class="btn-custom">Klik Aku!</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigasi halaman
+        function nextPage(pageNumber) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            // Hentikan video jika keluar dari halaman video
+            const video = document.querySelector('video');
+            if (pageNumber !== 6 && video) {
+                video.pause();
+            }
+            
+            // Scroll ke atas setiap ganti halaman
+            window.scrollTo(0, 0);
+            
+            if(pageNumber === 5) createHearts();
+        }
+
+        // Kontrol Musik
+        let currentAudio = null;
+        function playSong(songId) {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+            currentAudio = document.getElementById(songId);
+            currentAudio.play().catch(e => {
+                const message = document.createElement('div');
+                message.className = "fixed top-5 left-1/2 -translate-x-1/2 bg-white p-3 rounded-lg shadow-lg z-[2000] text-sm text-pink-600";
+                message.innerText = "Klik layar dulu ya biar musiknya bisa bunyi! ✨";
+                document.body.appendChild(message);
+                setTimeout(() => message.remove(), 3000);
+            });
+        }
+
+        function stopMusic() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+        }
+
+        // Efek Hati Melayang
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const icons = ['❤️', '💖', '✨', '🌸', '🎁'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    container.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // Efek Bunga Latar Belakang
+        setInterval(() => {
+            if (document.querySelectorAll('.floating-heart').length < 15) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '🌸';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.opacity = '0.4';
+                heart.style.zIndex = '-1';
+                document.getElementById('hearts-container').appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
